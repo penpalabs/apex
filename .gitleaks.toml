@@ -1,0 +1,14 @@
+# gitleaks: the default rules, plus the two values in this repo that look like secrets but are public by design.
+# Each is allowlisted by its exact value, so a real secret in the same files is still caught.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Cloudflare Web Analytics beacon token: public, write-only, sent by every page's beacon (src/web/analytics.ts)"
+targetRules = ["generic-api-key"]
+regexes = ['''^a0a798d78ef541c495ebb87f47cb67da$''']
+
+[[allowlists]]
+description = "jwt.io's default example token (HS256, secret 'your-256-bit-secret'), used as a test vector and in the JWT view"
+targetRules = ["jwt"]
+regexes = ['''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ\.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c$''']
