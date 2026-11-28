@@ -1,12 +1,14 @@
 // Raft leader election, made visible. Five nodes in a ring. Click a node to fire
 // its election timeout: it becomes a candidate at a new term, votes for itself, and
 // asks everyone else for a vote — a majority makes it leader. Or force a split vote
-// (two candidates at once) and watch nobody win, so a new term is needed. Real Raft
-// election rules (see raft.ts).
+// (three candidates at once: with five nodes, two candidates can't split it, since one
+// always gets two of the three other votes) and watch nobody win, so a new term is
+// needed. Raft election rules in raft.ts.
 import { useState } from 'react';
 import { initCluster, runElection, runRace, majority, type Node } from './raft';
 
 const N = 5;
+const SPLIT = [0, 1, 2]; // candidates that time out together
 const CX = 180, CY = 170, R = 120;
 const posOf = (i: number) => {
   const a = (i / N) * 2 * Math.PI - Math.PI / 2;
@@ -32,14 +34,15 @@ export function RaftSection() {
     });
   };
   const split = () => {
-    const r = runRace(cluster, [0, 1]);
+    const r = runRace(cluster, SPLIT);
     setCluster(r.nodes);
     const edges: [number, number][] = [];
-    for (const c of [0, 1]) for (const v of r.tallies[c]) if (v !== c) edges.push([v, c]);
+    for (const c of SPLIT) for (const v of r.tallies[c]) if (v !== c) edges.push([v, c]);
+    const got = SPLIT.map((c) => `node ${c} got ${r.tallies[c].length}`).join(', ');
     setLast({
       kind: 'race', term: r.term, outcome: r.outcome, leader: r.leader, voteEdges: edges,
       summary: r.outcome === 'split'
-        ? `Split vote in term ${r.term}: node 0 got ${r.tallies[0].length}, node 1 got ${r.tallies[1].length} — neither reached ${majority(N)}. Term ends with NO leader; election timers restart at a higher term.`
+        ? `Split vote in term ${r.term}: ${got} — none reached ${majority(N)}. Term ends with NO leader; election timers restart at a higher term.`
         : `Even in the race, node ${r.leader} reached a majority → LEADER.`,
     });
   };
@@ -57,7 +60,7 @@ export function RaftSection() {
         </p>
 
         <div className="raft-controls">
-          <button className="ghost small" onClick={split}>⚡ force a split vote (nodes 0 &amp; 1)</button>
+          <button className="ghost small" onClick={split}>⚡ force a split vote (nodes 0, 1 &amp; 2)</button>
           <button className="ghost small" onClick={reset}>↺ reset cluster</button>
           <span className="raft-hint">tip: click any node to fire its election timeout</span>
         </div>
