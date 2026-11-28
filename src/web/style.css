@@ -468,8 +468,9 @@ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
   box-shadow:0 14px 36px rgba(20,30,50,.18);
   transform-origin:top right;animation:topmenuIn .14s cubic-bezier(.16,1,.3,1)}
 @keyframes topmenuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-/* the first group hugs the left edge so its menu can't clip offscreen */
-.topgroup:first-child .topmenu{right:auto;left:0;transform-origin:top left}
+/* menus open away from the nearer window edge: the left half of the tabs open rightwards, the rest leftwards, so
+   none can run off-screen */
+.topgroup:nth-child(-n+6) .topmenu{right:auto;left:0;transform-origin:top left}
 .topmenu-head{display:flex;align-items:center;gap:8px;padding:6px 10px 8px;margin-bottom:2px;
   font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
   border-bottom:1px solid var(--line)}
