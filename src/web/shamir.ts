@@ -24,6 +24,14 @@ export function modinv(a: number): number {
 
 export interface Share { x: number; y: number }
 
+/** k−1 random coefficients for split(), from the platform CSPRNG (crypto.getRandomValues): Shamir's secrecy rests on
+ *  them being unpredictable. Each is a random byte + 1, i.e. uniform over 1..256, every nonzero element of GF(257).
+ *  Nonzero matters at this field size: a zero leading coefficient (1 in 257) would lower the polynomial's degree and
+ *  let k−1 shares recover the secret. */
+export function randomCoefficients(count: number): number[] {
+  return Array.from(crypto.getRandomValues(new Uint8Array(count)), (b) => b + 1);
+}
+
 /** f(x) = secret + c1·x + … + c_{k-1}·x^{k-1} (mod P); shares are (x, f(x)) for x=1..n. */
 export function split(secret: number, n: number, k: number, coeffs: number[]): Share[] {
   const c = [secret, ...coeffs.slice(0, k - 1)];
