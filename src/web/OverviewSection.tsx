@@ -169,8 +169,8 @@ export function OverviewSection({ onPick, onStartPath, current }: { onPick: (id:
         </div>
       )}
 
-      {/* The full catalog duplicates the top-nav groups on desktop, so it's shown only on mobile (≤680px),
-          where the top nav collapses to a Browse button and this becomes the navigation surface. */}
+      {/* Every section by area, searchable. It is the only way to see the whole catalog at once, and where the
+          Browse button lands when the top nav collapses (phones and narrow windows). */}
       <div className="ov-catalog">
       <div className="ov-controls">
         <div className="ov-browse-head">

@@ -8755,9 +8755,6 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .ov-clear{font:inherit;font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer}
 .ov-clear:hover{border-color:hsl(186 70% 60%)}
 
-/* ---- overview catalog: mobile-only (desktop navigates via the persistent top nav) ---- */
-.ov-catalog{display:none}
-@media(max-width:680px){ .ov-catalog{display:block} }
 
 /* ---- stream watermarks ---- */
 .wm{display:flex;flex-direction:column;gap:15px}
