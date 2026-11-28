@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { SECTION_META, GROUPS, groupOf, metaById, pathOf, sectionFromPath } from '../src/web/sections';
+import { SECTION_META, GROUPS, groupOf, metaById, neighbours, pathOf, sectionFromPath } from '../src/web/sections';
 
 describe('sidebar taxonomy', () => {
   it('every section belongs to exactly one group', () => {
@@ -45,5 +45,25 @@ describe('section URLs', () => {
   });
   it('every section round-trips through its URL', () => {
     for (const { id } of SECTION_META) expect(sectionFromPath(pathOf(id, '/apex/'), '/apex/')).toBe(id);
+  });
+});
+
+describe('neighbours — previous / next within an area', () => {
+  it('walking next from the first section visits the whole area in order, and prev walks it back', () => {
+    for (const g of GROUPS) {
+      const fwd: string[] = [];
+      for (let id: string | null = g.ids[0]; id; id = neighbours(id)!.next) fwd.push(id);
+      expect(fwd).toEqual(g.ids);
+      const back: string[] = [];
+      for (let id: string | null = g.ids[g.ids.length - 1]; id; id = neighbours(id)!.prev) back.push(id);
+      expect(back).toEqual([...g.ids].reverse());
+    }
+  });
+  it('names the area, has no prev at the start or next at the end, and is null for unknown ids', () => {
+    for (const g of GROUPS) {
+      expect(neighbours(g.ids[0])).toMatchObject({ group: g.label, prev: null });
+      expect(neighbours(g.ids[g.ids.length - 1])!.next).toBeNull();
+    }
+    expect(neighbours('no-such-section')).toBeNull();
   });
 });

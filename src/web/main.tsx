@@ -14,6 +14,7 @@ import { JourneyBar } from './JourneyBar';
 import { pathById } from './paths';
 import { CodePanel } from './CodePanel';
 import { SectionLink } from './SectionLink';
+import { AreaPager } from './AreaPager';
 import { CodeExamples } from './CodeExamples';
 import './style.css';
 
@@ -54,7 +55,7 @@ function App() {
     const p = pathOf(section, BASE);
     if (location.pathname !== p) {
       if (sectionFromPath(location.pathname, BASE) === section) history.replaceState(null, '', p + location.search);
-      else history.pushState(null, '', p);
+      else { history.pushState(null, '', p); scrollTo(0, 0); } // a new section starts at its top (Back keeps its own)
     }
     document.title = pageTitle(section);
   }, [section]);
@@ -224,6 +225,7 @@ function App() {
 
         {section !== 'overview' && <CodePanel id={section} />}
         {section !== 'overview' && <CodeExamples id={section} />}
+        {section !== 'overview' && !activePath && <AreaPager id={section} onGo={(id) => setSection(id as Section)} />}
       </main>
       {activePath && (
         <JourneyBar

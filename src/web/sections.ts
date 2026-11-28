@@ -549,3 +549,11 @@ export const GROUPS: SectionGroup[] = [
 export function groupOf(id: string): string | null {
   return GROUPS.find((g) => g.ids.includes(id))?.label ?? null;
 }
+
+/** The sections before and after `id` in its area's order (null at either end), for previous / next links. */
+export function neighbours(id: string): { group: string; prev: string | null; next: string | null } | null {
+  const g = GROUPS.find((x) => x.ids.includes(id));
+  if (!g) return null;
+  const i = g.ids.indexOf(id);
+  return { group: g.label, prev: g.ids[i - 1] ?? null, next: g.ids[i + 1] ?? null };
+}
