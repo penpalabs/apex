@@ -8,7 +8,7 @@ coverage
 # local scratch (design mock-up, not part of the app)
 d.html
 
-# local staging for the anti-slop toolkit (now integrated into scripts/.githooks/AGENTS.md)
+# local staging for the anti-slop toolkit (now integrated into scripts/, .pre-commit-config.yaml and AGENTS.md)
 all/
 all2/
 .wrangler

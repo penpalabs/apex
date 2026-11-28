@@ -9,13 +9,13 @@ Three layers, from advisory to blocking:
    files over 800 lines. WARNs (review only): drifting counts, duplicated utils, monolith
    dispatch, hype prose, tests that recompute their own formula.
 3. **CI + pre-push hook** — `.github/workflows/anti-slop.yml` runs it on every push/PR;
-   `.githooks/pre-push` catches ERRORs before they leave your machine.
+   the `anti-slop` pre-push hook in `.pre-commit-config.yaml` catches ERRORs before they leave your machine.
 
 ## Install
 ```bash
-cp -r scripts .github .githooks CLAUDE.md <your-repo>/
+cp -r scripts .github .pre-commit-config.yaml CLAUDE.md <your-repo>/
 cd <your-repo>
-git config core.hooksPath .githooks        # enable the pre-push hook
+pre-commit install                          # enable the hooks (pre-commit, commit-msg, pre-push)
 npm pkg set scripts.lint:slop="node scripts/anti-slop.mjs"   # optional npm alias
 node scripts/anti-slop.mjs                  # try it
 ```
