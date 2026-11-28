@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GROUPS, metaById } from './sections';
 import { PATHS, FEATURED_JOURNEYS, pathById, type LearningPath } from './paths';
+import { SectionLink } from './SectionLink';
 
 // Ambient hero art: a packet drifting a lattice, painted from the live theme tokens. No data — pure atmosphere,
 // echoing the "watch a packet travel the wire" idea. Repaints on resize and theme flip; honors reduced-motion.
@@ -197,10 +198,10 @@ export function OverviewSection({ onPick, onStartPath, current }: { onPick: (id:
                     const m = metaById[id];
                     if (!m) return null;
                     return (
-                      <button key={id} type="button" className={`ov-card ${current === id ? 'on' : ''}`} onClick={() => onPick(id)}>
+                      <SectionLink key={id} id={id} className={`ov-card ${current === id ? 'on' : ''}`} onGo={onPick}>
                         <span className="ov-cicon" aria-hidden="true">{m.icon}</span>
                         <span className="ov-clabel">{m.label}</span>
-                      </button>
+                      </SectionLink>
                     );
                   })}
                 </div>

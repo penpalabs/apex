@@ -420,7 +420,7 @@ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
 
 /* ── app shell: full-width header bar + centered content ── */
 .app{display:flex;flex-direction:column;min-height:100vh}
-.brand{font-size:18px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex:none}
+.brand{font-size:18px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none}
 .brand .logo{color:hsl(186 70% 50%)}
 .sec-icon{font-size:15px}
 .content{width:100%;max-width:min(1560px,95vw);margin:0 auto;padding:26px 28px 70px;box-sizing:border-box}
@@ -474,11 +474,11 @@ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
   font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
   border-bottom:1px solid var(--line)}
 .topmenu-head .tg-icon{font-size:14px}
-.topmenu button{display:flex;align-items:center;gap:9px;text-align:left;background:none;border:0;
+.topmenu a{display:flex;align-items:center;gap:9px;text-align:left;background:none;border:0;text-decoration:none;
   padding:8px 11px;border-radius:8px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;
   width:100%;white-space:nowrap}
-.topmenu button:hover{background:var(--subtle)}
-.topmenu button.on{background:hsl(186 70% 50%);color:#fff}
+.topmenu a:hover{background:var(--subtle)}
+.topmenu a.on{background:hsl(186 70% 50%);color:#fff}
 .topnav-backdrop{position:fixed;inset:0;z-index:20}
 
 /* tablet: tighter spacing, so the tabs stay in full or compact mode down to a narrower window */
@@ -5495,8 +5495,8 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .navsearch-input{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);width:170px}
 .navsearch-input:focus{outline:none;border-color:hsl(186 60% 60%)}
 .navsearch-results{position:absolute;top:calc(100% + 6px);right:0;z-index:60;width:300px;max-width:80vw;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.14);overflow:hidden;padding:4px}
-.navsearch-results button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:7px 9px;border:none;background:none;border-radius:7px;cursor:pointer}
-.navsearch-results button:hover,.navsearch-results button.on{background:hsl(186 55% 55% / .14)}
+.navsearch-results a{display:flex;text-decoration:none;color:inherit;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:7px 9px;border:none;background:none;border-radius:7px;cursor:pointer}
+.navsearch-results a:hover,.navsearch-results a.on{background:hsl(186 55% 55% / .14)}
 .navsearch-lbl{flex:1;font-weight:500}
 .navsearch-grp{font-size:10.5px;color:var(--muted);white-space:nowrap}
 
@@ -5538,7 +5538,7 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .ov-group-head h2{font-size:14px;margin:0;flex:1}
 .ov-gcount{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--subtle);padding:2px 8px;border-radius:20px}
 .ov-cards{display:flex;flex-direction:column;gap:4px}
-.ov-card{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:7px 9px;border:1px solid transparent;border-radius:8px;background:none;cursor:pointer}
+.ov-card{text-decoration:none;color:inherit;display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:7px 9px;border:1px solid transparent;border-radius:8px;background:none;cursor:pointer}
 .ov-card:hover{background:hsl(186 55% 55% / .14);border-color:hsl(186 50% 58% / .16)}
 .ov-card.on{background:hsl(186 55% 55% / .14);border-color:hsl(186 50% 78%);font-weight:600}
 .ov-cicon{font-size:15px;flex:none}
@@ -8731,7 +8731,7 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .brand{cursor:pointer;padding:5px 8px;border-radius:8px;transition:background .12s}
 .brand:hover{background:var(--subtle)}
 .brand.home{background:hsl(186 55% 55% / .14)}
-.mobile-browse{display:none;align-items:center;gap:6px;background:var(--on-bg);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mobile-browse{display:none;text-decoration:none;align-items:center;gap:6px;background:var(--on-bg);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 /* On phones the area tabs and the search box both go: one Browse button opens the overview catalog (with its own
    search). The Apex brand stays as Home. Wider screens collapse to the same button when the tabs don't fit. */
 @media(max-width:680px){
