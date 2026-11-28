@@ -61,6 +61,12 @@ describe('runRace — a split vote elects no one', () => {
     expect(r.tallies[1].length).toBe(2); // 2 + 2, neither has 3
     expect(r.term).toBe(1); // the failed term; a retry would be term 2
   });
+  it('three candidates in five nodes split it: 3 self-votes leave 2 voters, so nobody can reach 3', () => {
+    const r = runRace(initCluster(5), [0, 1, 2]);
+    expect(r.outcome).toBe('split');
+    expect(r.leader).toBeNull();
+    expect(Object.values(r.tallies).map((t) => t.length).sort()).toEqual([1, 2, 2]); // 5 votes, one each
+  });
   it('a clear majority in a race does elect a leader', () => {
     const r = runRace(initCluster(5), [0, 1]); // 5 nodes, majority 3
     expect(r.outcome).toBe('leader');
