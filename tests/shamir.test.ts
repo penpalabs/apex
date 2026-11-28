@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { split, reconstruct, modinv, P, type Share } from '../src/web/shamir';
+import { split, reconstruct, modinv, randomCoefficients, P, type Share } from '../src/web/shamir';
 
 const SECRET = 123;
 const shares = split(SECRET, 5, 3, [166, 94]); // fixed coeffs → deterministic
@@ -44,3 +44,25 @@ describe('Shamir split / reconstruct', () => {
     }
   });
 });
+
+describe('randomCoefficients', () => {
+  it('gives nonzero field elements (1..P-1), so the polynomial keeps degree k-1', () => {
+    const cs = Array.from({ length: 200 }, () => randomCoefficients(4)).flat();
+    expect(cs.every((c) => Number.isInteger(c) && c >= 1 && c <= P - 1)).toBe(true);
+    expect(randomCoefficients(0)).toEqual([]);
+  });
+  it('reaches both ends of the range and varies between calls', () => {
+    const cs = Array.from({ length: 4000 }, () => randomCoefficients(1)[0]);
+    expect(cs).toContain(1);
+    expect(cs).toContain(P - 1);
+    expect(new Set(cs).size).toBeGreaterThan(200); // ~256 distinct values expected from 4000 draws
+  });
+  it('any k shares built from them reconstruct the secret', () => {
+    for (let t = 0; t < 50; t++) {
+      const shares = split(200, 5, 3, randomCoefficients(2));
+      expect(reconstruct(shares.slice(0, 3))).toBe(200);
+      expect(reconstruct(shares.slice(2, 5))).toBe(200);
+    }
+  });
+});
+
