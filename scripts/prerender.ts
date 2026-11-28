@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createElement, Fragment, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SECTIONS } from '../src/web/sections/registry';
-import { GROUPS, SECTION_META, metaById, groupOf, pageTitle, HOME_TITLE } from '../src/web/sections';
+import { GROUPS, SECTION_META, metaById, groupOf, neighbours, pageTitle, HOME_TITLE } from '../src/web/sections';
 import { BEACON_ORIGINS } from '../src/web/analytics';
 import { ogImage } from './og-image';
 import { specRefs } from './spec-refs';
@@ -83,6 +83,14 @@ function page(o: { title: string; desc: string; url: string; body: string; image
   return out;
 }
 
+// Same previous / next links AreaPager shows in the app.
+const pager = (id: string) => {
+  const n = neighbours(id);
+  if (!n || (!n.prev && !n.next)) return '';
+  const a = (to: string | null, rel: string, text: (label: string) => string) =>
+    to ? `<a rel="${rel}" href="../${to}/">${text(esc(metaById[to].label))}</a> ` : '';
+  return `<nav aria-label="More in ${esc(n.group)}">${a(n.prev, 'prev', (l) => `← Previous: ${l}`)}${a(n.next, 'next', (l) => `Next: ${l} →`)}</nav>`;
+};
 const links = (ids: string[], prefix: string) =>
   `<ul>${ids.map((id) => `<li><a href="${prefix}${id}/">${esc(metaById[id].label)}</a></li>`).join('')}</ul>`;
 
@@ -104,7 +112,7 @@ for (const { id, label } of SECTION_META) {
   const siblings = GROUPS.find((g) => g.label === group)!.ids.filter((x) => x !== id);
   const body =
     `<main><p><a href="../">Apex</a> › ${esc(group)}</p><h1>${titleHtml}</h1><p class="sub">${subHtml}</p>${noscript}` +
-    `${specList(id)}<h2>More in ${esc(group)}</h2>${links(siblings, '../')}</main>`;
+    `${specList(id)}${pager(id)}<h2>More in ${esc(group)}</h2>${links(siblings, '../')}</main>`;
   mkdirSync(`${DIST}/${id}`, { recursive: true });
   const image = { url: `${SITE}/og/${id}.png`, width: 1200, height: 630 };
   const ld = {
