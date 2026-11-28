@@ -434,9 +434,8 @@ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
 .topbar-inner{max-width:min(1600px,95vw);margin:0 auto;padding:9px 18px;display:flex;
   align-items:center;gap:8px;box-sizing:border-box}
 
-/* compact single-word tabs, left-aligned right after the brand. nowrap pins all
-   nine group tabs to a single line; the tabs are sized to fit the content column.
-   The caret is hidden ≤1040px so the labels never wrap when the window narrows. */
+/* Single-word area tabs on one line after the brand. Whether they fit is measured in main.tsx, which sets
+   data-nav on .topbar-inner: full (icons + labels), compact (labels only) or collapsed (one Browse button). */
 .topnav{display:flex;gap:1px;flex:1;align-items:center;flex-wrap:nowrap;
   justify-content:flex-start;min-width:0}
 .topgroup{position:relative}
@@ -445,10 +444,11 @@ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
   border:0;border-radius:8px;padding:6px 5px;font:inherit;font-size:12px;font-weight:600;
   color:var(--muted);cursor:pointer;white-space:nowrap;line-height:1;
   transition:background .12s,color .12s}
-.topgroup-h .tg-caret{display:none} /* decorative caret hidden so all 11 group tabs fit on one line */
+.topgroup-h .tg-caret{display:none} /* decorative; the tab row is tight */
 @media(max-width:1200px){.topgroup-h{padding:6px 4px;gap:3px}}
-@media(max-width:1150px){.topgroup-h .tg-icon{display:none}}
-@media(max-width:1080px){.topgroup-h{padding:6px 4px;gap:3px}.topgroup-h .tg-icon{display:none}}
+.topbar-inner[data-nav="compact"] .tg-icon{display:none}
+.topbar-inner[data-nav="collapsed"] .topnav{display:none}
+.topbar-inner[data-nav="collapsed"] .mobile-browse{display:inline-flex}
 .topgroup-h:hover{background:var(--subtle);color:var(--ink)}
 .topgroup-h.active{color:hsl(186 70% 42%)}
 /* underline rail on the active group */
@@ -481,14 +481,12 @@ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
 .topmenu button.on{background:hsl(186 70% 50%);color:#fff}
 .topnav-backdrop{position:fixed;inset:0;z-index:20}
 
-/* tablet: drop the carets and tighten spacing so all eight words still share one row */
+/* tablet: tighter spacing, so the tabs stay in full or compact mode down to a narrower window */
 @media(max-width:900px){
   .topbar-inner{gap:10px;padding:9px 16px}
   .topnav{gap:0}
   .topgroup-h{padding:6px 6px;font-size:12px;gap:4px}
   .tg-caret{display:none}
-  .navsearch-input{width:130px}
-  .navsearch-input:focus{width:160px}
   .content{padding:22px 18px 64px}
 }
 
@@ -5494,14 +5492,13 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 
 /* ── Global section search (in topbar) ── */
 .navsearch{position:relative;margin-left:auto;flex:none}
-.navsearch-input{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);width:128px;transition:width .15s}
-.navsearch-input:focus{width:210px;outline:none;border-color:hsl(186 60% 60%)}
+.navsearch-input{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);width:170px}
+.navsearch-input:focus{outline:none;border-color:hsl(186 60% 60%)}
 .navsearch-results{position:absolute;top:calc(100% + 6px);right:0;z-index:60;width:300px;max-width:80vw;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.14);overflow:hidden;padding:4px}
 .navsearch-results button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:7px 9px;border:none;background:none;border-radius:7px;cursor:pointer}
 .navsearch-results button:hover,.navsearch-results button.on{background:hsl(186 55% 55% / .14)}
 .navsearch-lbl{flex:1;font-weight:500}
 .navsearch-grp{font-size:10.5px;color:var(--muted);white-space:nowrap}
-@media(max-width:720px){.navsearch{margin-left:0;width:100%}.navsearch-input{width:100%}.navsearch-input:focus{width:100%}.navsearch-results{width:100%}}
 
 /* ── Hash table collisions (HashTableSection) ── */
 .ht-ops{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
@@ -8734,13 +8731,13 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .brand{cursor:pointer;padding:5px 8px;border-radius:8px;transition:background .12s}
 .brand:hover{background:var(--subtle)}
 .brand.home{background:hsl(186 55% 55% / .14)}
-.mobile-browse{display:none}
-/* On phones the 10-group dropdown nav can't fit — collapse it to one Browse button that opens the
-   responsive overview catalog (which has its own filter + group chips). The Apex brand stays as Home. */
+.mobile-browse{display:none;align-items:center;gap:6px;background:var(--on-bg);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+/* On phones the area tabs and the search box both go: one Browse button opens the overview catalog (with its own
+   search). The Apex brand stays as Home. Wider screens collapse to the same button when the tabs don't fit. */
 @media(max-width:680px){
   .topnav{display:none}
   .navsearch{display:none}
-  .mobile-browse{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:var(--on-bg);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .mobile-browse{display:inline-flex;margin-left:auto}
 }
 
 /* ---- overview accordion v2 (search + click-to-expand groups; no chips, no nav duplication) ---- */

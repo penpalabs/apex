@@ -3,7 +3,7 @@
 //   • Cryptography — real hashing/encryption on sandbox values
 //   • Encoding   — how data becomes bytes (UTF-8, bases, Base64, floats)
 // Everything derives from real bytes; nothing is faked.
-import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
+import { StrictMode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { SectionHost } from './sections/SectionHost';
 import { SECTIONS } from './sections/registry';
 import { createRoot } from 'react-dom/client';
@@ -24,6 +24,24 @@ function App() {
   // The URL names the section (`/tcphand/`); the bare base path is the overview map (journeys + filterable catalog).
   const [section, setSection] = useState<Section>(() => sectionFromPath(location.pathname, BASE) as Section);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  // The area tabs must all be reachable at any width. Rather than breakpoints tuned to today's tab count, measure:
+  // try the full tabs, then tabs without icons, then a single Browse button (search stays), and keep the first that
+  // fits. Set on the bar as data-nav, so CSS does the hiding and React doesn't re-render on resize.
+  const navRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const nav = navRef.current, bar = nav?.parentElement;
+    if (!nav || !bar) return;
+    const fit = () => {
+      for (const mode of ['full', 'compact', 'collapsed']) {
+        bar.dataset.nav = mode;
+        if (mode === 'collapsed' || nav.scrollWidth <= nav.clientWidth) return;
+      }
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(bar);
+    document.fonts?.ready.then(fit); // web fonts change the tabs' width without resizing the bar
+    return () => ro.disconnect();
+  }, []);
   const [navQuery, setNavQuery] = useState('');
   const [journeyId, setJourneyId] = useState<string | null>(null);
   const [dark, setDark] = useState<boolean>(() => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches);
@@ -107,14 +125,12 @@ function App() {
         <div className="topbar-inner">
           <button type="button" className={`brand ${section === 'overview' ? 'home' : ''}`} onClick={() => setSection('overview')} title="Home / all sections"><span className="logo">◆</span> Apex</button>
           <button type="button" className="mobile-browse" onClick={() => setSection('overview')} aria-label="Browse all sections">☰ Browse</button>
-          <nav className="topnav" aria-label="Section groups">
+          <nav className="topnav" aria-label="Section groups" ref={navRef}>
             {GROUPS.map((g) => {
               const isOpen = openMenu === g.label;
               const isActive = g.label === activeGroup;
-              // Compact single-word tab labels keep all six on one line and stop
-              // the wrap. Keyed on the full g.label so the state model
-              // (openMenu / activeGroup / groupOf) is untouched; the full name
-              // lives on as the title tooltip + the dropdown heading.
+              // Single-word tab labels keep the row short; the full name is the title tooltip and the
+              // dropdown heading.
               const SHORT: Record<string, string> = {
                 'Network basics': 'Network',
                 'Routing & naming': 'Routing',
