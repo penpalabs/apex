@@ -13,8 +13,7 @@
     "test:run": "vitest run",
     "demo": "tsx src/main.ts",
     "typecheck": "tsc --noEmit",
-    "stats": "node scripts/stats.mjs",
-    "stats:write": "node scripts/stats.mjs --write",
+    "stats": "tsx scripts/stats.ts",
     "lint:slop": "node scripts/anti-slop.mjs",
     "verify:code": "node scripts/verify-code-examples.mjs"
   },
