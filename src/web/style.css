@@ -491,18 +491,10 @@ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
   .content{padding:22px 18px 64px}
 }
 
-/* phone: icon-only tabs keep all eight on one row; the active tab still shows its
-   word so you always know where you are */
+/* phone: tighter padding. The area tabs are hidden here; phones get the Browse button (see .mobile-browse). */
 @media(max-width:680px){
   .topbar-inner{gap:10px;padding:9px 14px}
   .brand{font-size:18px}
-  .topnav{justify-content:flex-end}
-  .topgroup-h{padding:7px 8px}
-  .topgroup-h .tg-label,.topgroup-h .tg-caret{display:none}
-  .topgroup-h.active .tg-label{display:inline-flex}
-  .topgroup-h.active::after{left:8px;right:8px}
-  .topmenu,.topgroup:first-child .topmenu{left:auto;right:0;transform-origin:top right;
-    min-width:min(264px,calc(100vw - 28px))}
   .content{padding:18px 14px 60px}
 }
 
