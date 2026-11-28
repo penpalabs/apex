@@ -4,7 +4,7 @@
 // perfectly hidden. Click shares to gather them and watch the vault unlock exactly at
 // the threshold. Real GF(257) arithmetic (shamir.ts, tested).
 import { useMemo, useState } from 'react';
-import { split, reconstruct } from './shamir';
+import { split, reconstruct, randomCoefficients } from './shamir';
 
 export function ShamirSection() {
   const [secret, setSecret] = useState(123);
@@ -14,10 +14,7 @@ export function ShamirSection() {
   const [seed, setSeed] = useState(0);
   const [picked, setPicked] = useState<Set<number>>(new Set());
 
-  const coeffs = useMemo(
-    () => Array.from({ length: kk - 1 }, () => 1 + Math.floor(Math.random() * 255)),
-    [secret, n, kk, seed],
-  );
+  const coeffs = useMemo(() => randomCoefficients(kk - 1), [secret, n, kk, seed]);
   const shares = split(secret, n, kk, coeffs);
 
   const reset = (fn: () => void) => { fn(); setPicked(new Set()); };
