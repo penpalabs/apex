@@ -4,17 +4,18 @@
 
 ### See how computers *actually* work — live, in your browser
 
-**500 hands-on visualizations** you can poke, drag, and break — spanning networking,
+**Hands-on visualizations** you can poke, drag, and break — spanning networking,
 cryptography, transport & the web, distributed systems, databases, algorithms, hardware, and OS internals.
 Not static diagrams you have to synchronize in your head. Real bytes, real checksums, real crypto.
-<br><sub>(Counts are measured, not asserted — run <code>npm run stats</code>; CI runs the full suite on every push.)</sub>
+<br><sub>(The section and protocol badges read their counts from the deployed build, so they match the code without being committed; <code>npm run stats</code> prints them locally. CI runs the full suite on every push.)</sub>
 
 <br>
 
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-apex.manishkhadka.info.np-2563eb?style=for-the-badge)](https://apex.manishkhadka.info.np)
 
 [![tests](https://github.com/penpalabs/apex/actions/workflows/test.yml/badge.svg)](https://github.com/penpalabs/apex/actions/workflows/test.yml)
-[![Sections](https://img.shields.io/badge/sections-500-8250df?style=flat-square)](#whats-inside)
+[![Sections](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapex.manishkhadka.info.np%2Fstats.json&query=%24.sections&label=sections&color=8250df&style=flat-square)](#whats-inside)
+[![Protocols](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapex.manishkhadka.info.np%2Fstats.json&query=%24.protocols&label=protocols&color=0e8a7d&style=flat-square)](docs/protocol-spec.md)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)](#)
 [![React](https://img.shields.io/badge/React-149eca?style=flat-square&logo=react&logoColor=white)](#)
@@ -51,13 +52,13 @@ no faked outputs.
 
 ## What's inside
 
-**500 interactive sections across 12 areas** — plus **guided journeys** (curated end-to-end walks like
+**Interactive sections across the areas below** — plus **guided journeys** (curated end-to-end walks like
 *"How an HTTPS page loads"*, *"Inside the CPU"*, *"Build a database"*) and a global filterable catalog with
 a **dark-mode** toggle.
 
 | Area | A taste of what's inside |
 |------|--------------------------|
-| 🌐 **Network basics** | Build a real Ethernet/IPv4/TCP frame from your text and follow it byte-by-byte; ARP, switching, NAT, DHCP, subnetting, the on-the-wire signal, 98 protocols + `.pcap` import |
+| 🌐 **Network basics** | Build a real Ethernet/IPv4/TCP frame from your text and follow it byte-by-byte; ARP, switching, NAT, DHCP, subnetting, the on-the-wire signal, a dissector for every built-in protocol + `.pcap` import |
 | 🧭 **Routing & naming** | BGP best-path & route reflectors, OSPF, DNS, DNSSEC, **DNS cache poisoning (Kaminsky)**, MPLS, VXLAN, VRRP, ECMP, IPsec |
 | 🚀 **Transport & web** | TCP handshake & state machine, congestion control (CUBIC/BBR), QUIC vs TCP, **connection migration**, **0-RTT replay**, HTTP/2 & /3, **MPTCP**, WebSockets, CDNs |
 | 🔒 **Cryptography** | AES rounds, AEAD, Diffie–Hellman, RSA/ECC/EdDSA, Schnorr ZK, the double ratchet, VRFs, **Paillier homomorphic** encryption, **envelope encryption (KMS)**, Shamir/threshold, post-quantum |

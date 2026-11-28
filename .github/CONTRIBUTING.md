@@ -37,7 +37,7 @@ Sections are registered the same way: one row in a `src/web/sections/` chunk plu
 - **Real bytes, real math.** Checksums, CRC-32, field layouts, and crypto match their specs and published vectors.
   Nothing is faked to look plausible. After a TLS handshake, application data is shown as an opaque encrypted record,
   not invented plaintext.
-- **No hand-typed metrics.** Counts and figures are derived (`npm run stats:write`) or omitted — never typed by hand.
+- **No hand-typed metrics.** Counts and figures are measured from the code (`npm run stats`; the README badges read them from the deployed build) or omitted — never typed by hand.
 - **Comments and docs describe the code as it is now.** A stale comment is a bug.
 - **No dead scaffolding.** If it isn't wired in and used, it doesn't get committed.
 

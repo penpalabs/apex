@@ -3,7 +3,8 @@
 // with that section's title, description, canonical URL and Open Graph tags, and its heading, summary, the specs its
 // code cites and links to related sections as static HTML inside #root (createRoot replaces it when the app mounts,
 // and the app reads the section back from the path), JSON-LD for search engines, and a link-preview image naming the section (og/<id>.png).
-// Also writes sitemap.xml and robots.txt. Run after `vite build` (see package.json).
+// Also writes sitemap.xml, robots.txt and stats.json (the counts the README badges read). Run after `vite build`
+// (see package.json).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createElement, Fragment, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -12,6 +13,7 @@ import { GROUPS, SECTION_META, metaById, groupOf, pageTitle, HOME_TITLE } from '
 import { BEACON_ORIGINS } from '../src/web/analytics';
 import { ogImage } from './og-image';
 import { specRefs } from './spec-refs';
+import { measure } from './stats';
 
 // Canonical origin: GitHub Pages and Cloudflare serve the same build, and every copy points search engines here.
 const SITE = new URL(JSON.parse(readFileSync('package.json', 'utf8')).homepage).origin;
@@ -138,6 +140,8 @@ writeFileSync(
 await Promise.all(SECTION_META.map(async ({ id, label }) => writeFileSync(`${DIST}/og/${id}.png`, await ogImage(label, groupOf(id)!, HOST))));
 
 writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+const { sections, protocols } = measure();
+writeFileSync(`${DIST}/stats.json`, JSON.stringify({ sections, protocols }));
 
 if (titles.size !== SECTION_META.length) throw new Error(`duplicate page titles: ${SECTION_META.length - titles.size}`);
-console.log(`prerender: ${SECTION_META.length} section pages + preview images + home, sitemap.xml (${urls.length} URLs), robots.txt → ${SITE}`);
+console.log(`prerender: ${SECTION_META.length} section pages + preview images + home, sitemap.xml (${urls.length} URLs), robots.txt, stats.json → ${SITE}`);

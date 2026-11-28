@@ -19,7 +19,7 @@
 - [ ] Any new model has a test whose expected values come from an **independent source** (RFC/FIPS/NIST vector,
       a paper, a reference impl, or a brute-force oracle) — not the code's own output
 - [ ] Real bytes / real math — nothing faked to look plausible; RFC or paper cited in the file
-- [ ] No hand-typed metrics (counts are derived via `npm run stats:write` or omitted)
+- [ ] No hand-typed metrics (counts are measured from the code, never committed, or omitted)
 - [ ] Comments and docs match the code as it is now; no dead scaffolding left behind
 - [ ] New section is interactive where it can be (produce-and-break, not just watch)
 - [ ] Commits are signed off (`git commit -s`, `Signed-off-by: pen-pal <unameme@protonmail.com>`) with no tool/AI
