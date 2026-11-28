@@ -13,6 +13,7 @@ import { OverviewSection } from './OverviewSection';
 import { JourneyBar } from './JourneyBar';
 import { pathById } from './paths';
 import { CodePanel } from './CodePanel';
+import { SectionLink } from './SectionLink';
 import { CodeExamples } from './CodeExamples';
 import './style.css';
 
@@ -123,8 +124,8 @@ function App() {
     <div className={`app ${activePath ? 'has-jbar' : ''}`}>
       <header className="topbar">
         <div className="topbar-inner">
-          <button type="button" className={`brand ${section === 'overview' ? 'home' : ''}`} onClick={() => setSection('overview')} title="Home / all sections"><span className="logo">◆</span> Apex</button>
-          <button type="button" className="mobile-browse" onClick={() => setSection('overview')} aria-label="Browse all sections">☰ Browse</button>
+          <SectionLink id="overview" onGo={() => setSection('overview')} className={`brand ${section === 'overview' ? 'home' : ''}`} title="Home / all sections"><span className="logo">◆</span> Apex</SectionLink>
+          <SectionLink id="overview" onGo={() => setSection('overview')} className="mobile-browse" aria-label="Browse all sections">☰ Browse</SectionLink>
           <nav className="topnav" aria-label="Section groups" ref={navRef}>
             {GROUPS.map((g) => {
               const isOpen = openMenu === g.label;
@@ -164,15 +165,15 @@ function App() {
                       {g.ids.map((id) => {
                         const m = metaById[id];
                         return (
-                          <button
+                          <SectionLink
                             key={id}
-                            type="button"
+                            id={id}
                             role="menuitem"
                             className={section === id ? 'on' : ''}
-                            onClick={() => { setSection(id as Section); setOpenMenu(null); }}
+                            onGo={(to) => { setSection(to as Section); setOpenMenu(null); }}
                           >
                             <span className="sec-icon" aria-hidden="true">{m.icon}</span> {m.label}
-                          </button>
+                          </SectionLink>
                         );
                       })}
                     </div>
@@ -194,11 +195,11 @@ function App() {
             {navMatches.length > 0 && (
               <div className="navsearch-results" role="listbox">
                 {navMatches.map((s) => (
-                  <button key={s.id} type="button" role="option" className={section === s.id ? 'on' : ''} onClick={() => gotoSection(s.id)}>
+                  <SectionLink key={s.id} id={s.id} role="option" aria-selected={section === s.id} className={section === s.id ? 'on' : ''} onGo={gotoSection}>
                     <span className="sec-icon" aria-hidden="true">{s.icon}</span>
                     <span className="navsearch-lbl">{s.label}</span>
                     <span className="navsearch-grp">{s.group}</span>
-                  </button>
+                  </SectionLink>
                 ))}
               </div>
             )}
