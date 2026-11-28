@@ -152,4 +152,5 @@ would need session keys and is out of scope. The crypto sandbox operates on sand
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE) © 2026 pen-pal and Apex contributors. You can use, copy, modify and redistribute the code and its
+documentation, including commercially, as long as the copyright notice and license text stay with substantial copies.
