@@ -1,4 +1,5 @@
-<!-- Thanks for contributing to Apex. Keep the PR focused; explain the WHY, not just the what. -->
+<!-- Thanks for contributing to Apex. Keep the PR focused; explain the WHY, not just the what.
+     Title it as a Conventional Commit, e.g. "fix(nav): ..." or "feat(sections): ..." (checked by pr-title). -->
 
 ## What & why
 

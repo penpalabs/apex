@@ -46,6 +46,10 @@ See [`CLAUDE.md`](../CLAUDE.md) and `docs/` for the full engineering rules and t
 ## Commits & pull requests
 
 - Keep commits focused; write a message that explains the *why*, not just the *what*.
+- **Title PRs as Conventional Commits**: `type(scope): subject`, scope optional, e.g.
+  `fix(nav): open area menus away from the nearer window edge`. PRs are squash-merged, so the title becomes the
+  commit on main; the `pr-title` check enforces it. Types: `feat`, `fix`, `security`, `perf`, `deps`, `docs`,
+  `refactor`, `test`, `ci`, `build`, `chore`, `style`, `revert`, `release`; add `!` after the type for a breaking change.
 - **Sign off every commit** with `Signed-off-by: pen-pal <unameme@protonmail.com>` (`git commit -s`), and do not add
   any tool/AI attribution or co-author lines.
 - Before opening a PR: typecheck, full test suite, and the anti-slop linter all green. Fill in the PR checklist.
