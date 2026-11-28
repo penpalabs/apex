@@ -43,6 +43,19 @@ Sections are registered the same way: one row in a `src/web/sections/` chunk plu
 
 See [`CLAUDE.md`](../CLAUDE.md) and `docs/` for the full engineering rules and the `ProtocolSpec` authoring guide.
 
+## Local hooks
+
+Secrets, workflow problems and anti-slop ERRORs are caught before they leave your machine by
+[pre-commit](https://pre-commit.com) hooks (`.pre-commit-config.yaml`). Once per clone:
+
+```bash
+brew install pre-commit gitleaks actionlint   # or pip install pre-commit + the release binaries
+pre-commit install                            # installs the pre-commit, commit-msg and pre-push hooks
+pre-commit run --all-files                    # optional: check everything once
+```
+
+CI runs the same gitleaks scan (`secret-scan` workflow) over the full history, so `--no-verify` doesn't skip it.
+
 ## Commits & pull requests
 
 - Keep commits focused; write a message that explains the *why*, not just the *what*.
