@@ -25,4 +25,4 @@ jobs:
           node-version: 20
       # No install step: the linter is dependency-free, so it runs as-is.
       - name: Run anti-slop linter
-        run: node scripts/anti-slop.mjs
+        run: scripts/ci-summary.sh "Anti-slop" node scripts/anti-slop.mjs   # output also on the run's Summary page

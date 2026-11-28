@@ -21,5 +21,6 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run test:run
+      # ci-summary.sh also puts each check's output on the run's Summary page
+      - run: scripts/ci-summary.sh "Typecheck" npm run typecheck
+      - run: scripts/ci-summary.sh "Tests" npm run test:run
