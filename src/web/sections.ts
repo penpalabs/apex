@@ -268,6 +268,7 @@ export const SECTION_META: SectionMeta[] = [
   { id: 'poly1305', label: 'Poly1305 MAC', icon: '🏷️' },
   { id: 'consttime', label: 'Timing attacks', icon: '⏱️' },
   { id: 'hashint', label: 'SHA-256 internals', icon: '🧮' },
+  { id: 'sha3', label: 'SHA-3 & SHAKE (Keccak sponge)', icon: '🧽' },
   { id: 'hashbreak', label: 'Broken hashes', icon: '💥' },
   { id: 'lenext', label: 'Length-extension attack', icon: '➕' },
   { id: 'hmac', label: 'HMAC', icon: '🔏' },
