@@ -9,6 +9,7 @@ export interface SpecRef { name: string; url: string }
 // build (specUrl) instead of shipping a broken link.
 const NIST: Record<string, string> = {
   'FIPS 180-4': 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final',
+  'FIPS 202': 'https://csrc.nist.gov/pubs/fips/202/final',
   'FIPS 203': 'https://csrc.nist.gov/pubs/fips/203/final',
   'FIPS 205': 'https://csrc.nist.gov/pubs/fips/205/final',
   'NIST SP 800-38A': 'https://csrc.nist.gov/pubs/sp/800/38/a/final',
