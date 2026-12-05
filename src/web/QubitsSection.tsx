@@ -2,33 +2,11 @@
 // probabilistic collapse; then two qubits, where H and CNOT make a Bell pair whose halves each sit at the centre of
 // their own sphere while the pair stays perfectly correlated. Simulator + dense-matrix-checked tests in quantum.ts.
 import { useState } from 'react';
-import { GATES, basis, apply, cnot, measure, sample, bloch, probabilities, rx, ry, rz, ket, type State, type GateName, type Gate2 } from './quantum';
+import { GATES, basis, apply, cnot, measure, sample, probabilities, rx, ry, rz, ket, type State, type GateName, type Gate2 } from './quantum';
+import { BlochSphere as Bloch, fmt } from './BlochSphere';
 
 const ONE: GateName[] = ['H', 'X', 'Y', 'Z', 'S', 'T'];
-const fmt = (x: number) => (Math.abs(x) < 5e-10 ? '0' : x.toFixed(3));
 
-function Bloch({ s, q, label }: { s: State; q: number; label: string }) {
-  const { x, y, z } = bloch(s, q);
-  const R = 70, cx = 90, cy = 88;
-  const P = (px: number, py: number, pz: number) => [cx + R * (py - 0.42 * px), cy + R * (-pz + 0.32 * px)];
-  const eq = Array.from({ length: 49 }, (_, i) => { const t = (i / 48) * 2 * Math.PI; return P(Math.cos(t), Math.sin(t), 0).join(','); }).join(' ');
-  const [tx, ty] = P(x, y, z);
-  const len = Math.hypot(x, y, z);
-  return (
-    <figure className="qb-bloch">
-      <svg viewBox="0 0 180 180" role="img" aria-label={`${label}: Bloch vector (${fmt(x)}, ${fmt(y)}, ${fmt(z)})`}>
-        <circle cx={cx} cy={cy} r={R} className="sph" />
-        <polyline points={eq} className="eq" />
-        <line x1={cx} y1={cy - R} x2={cx} y2={cy + R} className="ax" />
-        <text x={cx} y={cy - R - 5} textAnchor="middle">|0⟩</text><text x={cx} y={cy + R + 13} textAnchor="middle">|1⟩</text>
-        <text x={P(1, 0, 0)[0] - 4} y={P(1, 0, 0)[1] + 12} textAnchor="middle">|+⟩</text><text x={P(0, 1, 0)[0] + 8} y={P(0, 1, 0)[1] + 4}>|+i⟩</text>
-        <line x1={cx} y1={cy} x2={tx} y2={ty} className="vec" />
-        <circle cx={tx} cy={ty} r={4.5} className="tip" />
-      </svg>
-      <figcaption>{label}: ({fmt(x)}, {fmt(y)}, {fmt(z)}) · length {fmt(len)}</figcaption>
-    </figure>
-  );
-}
 
 function Shots({ counts, n }: { counts: number[]; n: number }) {
   const total = counts.reduce((a, b) => a + b, 0);
