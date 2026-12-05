@@ -1,5 +1,5 @@
 // Shamir Secret Sharing, made visible. The dealer hides a secret in the constant
-// term of a degree-(k−1) polynomial and hands out points on it. Collect any k points
+// term of a polynomial of degree at most k−1 and hands out points on it. Collect any k points
 // and Lagrange interpolation rebuilds f(0) = the secret; collect fewer and it stays
 // perfectly hidden. Click shares to gather them and watch the vault unlock exactly at
 // the threshold. Real GF(257) arithmetic (shamir.ts, tested).
@@ -31,7 +31,7 @@ export function ShamirSection() {
       <section className="jsec">
         <div className="jsec-head"><h2>Shamir Secret Sharing — any k of n unlock it</h2></div>
         <p className="jsec-sub">
-          The dealer builds a random degree-{kk - 1} polynomial whose constant term <em>is</em> the secret, then hands out points on
+          The dealer builds a random polynomial of degree at most {kk - 1} whose constant term <em>is</em> the secret, then hands out points on
           it. Any <strong>{kk}</strong> points pin the polynomial down exactly (so they recover f(0)), but <strong>{kk - 1}</strong>{' '}
           leave every value equally possible. Gather shares below and watch the vault open only at the threshold.
         </p>
