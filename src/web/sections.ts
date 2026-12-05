@@ -282,6 +282,10 @@ export const SECTION_META: SectionMeta[] = [
   { id: 'lll', label: 'How LLL reduces a lattice (& breaks crypto)', icon: '🎬' },
   { id: 'ntt', label: 'NTT (Kyber engine)', icon: '🦋' },
   { id: 'bb84', label: 'Quantum key (BB84)', icon: '⚛️' },
+  { id: 'qubits', label: 'Qubits & gates', icon: '🔵' },
+  { id: 'grover', label: "Grover's search", icon: '🔍' },
+  { id: 'qft', label: 'Quantum Fourier transform', icon: '🌀' },
+  { id: 'shor', label: "Shor's algorithm (factoring)", icon: '🧩' },
   { id: 'certs', label: 'Certificates (PKI)', icon: '📜' },
   { id: 'kerberos', label: 'Kerberos', icon: '🎟️' },
   { id: 'revocation', label: 'Revocation & CT', icon: '🚫' },
@@ -541,6 +545,7 @@ export const GROUPS: SectionGroup[] = [
   { label: 'Operations & SRE', icon: '🛠️', ids: ['deployments', 'healthcheck', 'autoscale', 'kubesched', 'usl', 'pid', 'kalman', 'slo', 'tracing', 'featureflags', 'gracefulshutdown', 'idempotency', 'loadshed', 'bulkhead', 'chaos', 'singleflight'] },
   { label: 'Storage & databases', icon: '🗄️', ids: ['btree', 'exthash', 'gitobjects', 'lsm', 'pagereplace', 'mvcc', 'wal', 'skiplist', 'locking', 'serializable', 'joins', 'gracejoin', 'queryplan', 'rum', 'trie', 'hamt', 'hashtable', 'cuckoo', 'cuckoofilter', 'robinhood', 'geohash', 'kdtree', 'unionfind', 'fenwick', 'sparsetable', 'cartesian', 'roaring', 'bitmapindex', 'columnar', 'learnedindex', 'heap', 'pairingheap', 'segtree', 'intervaltree', 'avl', 'splaytree', 'treap', 'piecetable', 'rope', 'gapbuffer', 'timsort', 'sorting', 'kadane', 'lis', 'quickselect', 'medianofmedians', 'dnf', 'shuffle', 'aliasmethod', 'montecarlo', 'ransac', 'kmp', 'rabinkarp', 'ahocorasick', 'boyermoore', 'suffixarray', 'manacher', 'zalgo', 'editdist', 'diff', 'bktree', 'knapsack', 'toposort', 'astar', 'dpll', 'maxflow', 'mst', 'scc', 'twosat', 'floyd', 'cycledetect', 'bellmanford', 'pagerank', 'kmeans', 'dbscan', 'gmm', 'pca', 'svd', 'perceptron', 'logisticregression', 'svm', 'decisiontree', 'randomforest', 'gradientboosting', 'newton', 'conjgrad', 'simplex', 'fft', 'fmsynth', 'haarwavelet', 'goertzel', 'pitch', 'karplus', 'adsr', 'convreverb', 'biquad', 'fastinvsqrt', 'kahan', 'cordic', 'karatsuba', 'simanneal', 'alphabeta', 'backprop', 'word2vec', 'vectorsearch', 'attention', 'moe', 'specdecode', 'kvcache', 'quantize', 'bresenham', 'bezier', 'raytracing', 'rasterize', 'perspective', 'msaa', 'verlet', 'barneshut', 'doublependulum', 'orbit', 'raymarch', 'quaternion', 'convexhull', 'sat', 'spatialhash', 'marchsquares', 'voronoi', 'delaunay', 'wfc', 'perlin', 'poisson'] },
   { label: 'Systems & OS', icon: '🖥️', ids: ['cpusched', 'cfs', 'eevdf', 'priorityinv', 'cpucycle', 'shuntingyard', 'compiler', 'ssa', 'regalloc', 'peephole', 'hindley', 'bytecode', 'wasm', 'jit', 'pipeline', 'branchpredict', 'strideprefetch', 'branchless', 'oooexec', 'spectre', 'meltdown', 'rowhammer', 'killchain', 'cow', 'pagewalk', 'memlayout', 'pagefault', 'inode', 'tlb', 'nestedpaging', 'numa', 'buddyalloc', 'arena', 'gc', 'cheney', 'refcount', 'ownership', 'timingwheel', 'epoll', 'eventloop', 'syscall', 'container', 'cgroups', 'overlayfs', 'bridgenet', 'breakpoint', 'futex', 'rcu', 'aba', 'seqlock', 'iouring', 'bakery', 'mesi', 'falseshare', 'tso'] },
+  { label: 'Quantum computing', icon: '⚛️', ids: ['qubits', 'grover', 'qft', 'shor'] },
   { label: 'Hardware', icon: '🔌', ids: ['transistor', 'adder', 'latch', 'alu', 'wallace', 'membus', 'cpucache', 'dram', 'memorystory', 'io', 'keystroke', 'ssd', 'flashcell', 'gpu', 'systolic'] },
   { label: 'Playground', icon: '🛝', ids: ['playground'] },
 ];
