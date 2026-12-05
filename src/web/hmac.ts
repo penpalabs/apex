@@ -10,6 +10,7 @@
 // and checked against the platform's HMAC. Refs: RFC 2104; RFC 4231 (HMAC-SHA-256 vectors); Bellare et al.
 
 import { sha256 } from './hashing';
+import { sha256 as sha256Sync } from './sha256';
 
 const BLOCK = 64; // SHA-256 block size in bytes
 
@@ -29,6 +30,13 @@ export async function hmac(key: Uint8Array, msg: Uint8Array): Promise<HmacSteps>
   const inner = await sha256(concat(ipadKey, msg));  // inner hash: H((K⊕ipad) ‖ m)
   const mac = await sha256(concat(opadKey, inner));  // outer hash: H((K⊕opad) ‖ inner)
   return { blockKey, ipadKey, opadKey, inner, mac, keyWasHashed };
+}
+
+/** The same HMAC-SHA256, synchronous (on sha256.ts), for code that hashes in tight loops (SLH-DSA's PRF_msg). */
+export function hmacSync(key: Uint8Array, msg: Uint8Array): Uint8Array {
+  const blockKey = new Uint8Array(BLOCK);
+  blockKey.set(key.length > BLOCK ? sha256Sync(key) : key);
+  return sha256Sync(concat(xorPad(blockKey, 0x5c), sha256Sync(concat(xorPad(blockKey, 0x36), msg))));
 }
 
 /** The broken naive MAC = H(key ‖ msg), shown for contrast (length-extension forgeable). */

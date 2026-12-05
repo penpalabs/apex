@@ -5534,6 +5534,25 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .ov-card{text-decoration:none;color:inherit;display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:7px 9px;border:1px solid transparent;border-radius:8px;background:none;cursor:pointer}
 .ov-card:hover{background:hsl(186 55% 55% / .14);border-color:hsl(186 50% 58% / .16)}
 .ov-card.on{background:hsl(186 55% 55% / .14);border-color:hsl(186 50% 78%);font-weight:600}
+/* hash-based signatures (SlhDsaSection) */
+.sl-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 12px}
+.sl-controls label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.sl-controls input:not([type]){font-family:var(--mono);font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--subtle);color:var(--ink);min-width:200px}
+.sl-chains{display:flex;flex-direction:column;gap:2px;max-width:420px}
+.sl-chains .row{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}
+.sl-chains .row.cs0{margin-top:6px} /* the checksum chains start here */
+.sl-chains i{display:block;height:8px;border-radius:2px;background:var(--subtle);border:1px solid var(--line)}
+.sl-chains i.pub,.sl-sw.pub{background:hsl(186 50% 50% / .3)}
+.sl-chains i.sig,.sl-sw.sig{background:hsl(35 85% 55%)}
+.sl-chains i.pk,.sl-sw.pk{background:hsl(265 50% 60% / .6)}
+.sl-note{font-size:12.5px;line-height:1.5}
+.sl-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px}
+.sl-row{display:flex;gap:10px;align-items:baseline;margin:6px 0;min-width:0}
+.sl-row span{font-size:12px;color:var(--muted);flex:none;min-width:130px}
+.sl-row code{font-family:var(--mono);font-size:12px;word-break:break-all;min-width:0}
+.sl-table{border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.sl-table th,.sl-table td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:left}
+@media(max-width:620px){.sl-row{flex-direction:column;gap:2px}}
 .ov-cicon{font-size:15px;flex:none}
 .ov-clabel{flex:1}
 
@@ -15043,6 +15062,33 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .pager-dir{font-size:11.5px;color:var(--muted)}
 .pager-label{font-weight:600}
 @media(max-width:560px){.pager{grid-template-columns:1fr}.pager-link.next{grid-column:1}}
+/* sha3 (Sha3Section) */
+.sha3-controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 12px}
+.sha3-controls label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.sha3-controls input:not([type]){font-family:var(--mono);font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--subtle);color:var(--ink);min-width:180px}
+.sha3-controls b{font-family:var(--mono);color:var(--ink)}
+.sha3-slider{flex:1;min-width:160px;accent-color:hsl(186 70% 45%)}
+.sha3-pad{display:flex;flex-wrap:wrap;gap:3px;font-family:var(--mono);font-size:11px}
+.sha3-pad code{padding:2px 3px;border-radius:4px;border:1px solid var(--line)}
+.sha3-pad .m,.sha3-sw.m{background:hsl(186 60% 50% / .22)}
+.sha3-pad .p,.sha3-sw.p{background:hsl(35 85% 55% / .35)}
+.sha3-pad .z{color:var(--muted)}
+.sha3-sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px}
+.sha3-now{font-size:12.5px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--subtle);margin-bottom:10px;line-height:1.5}
+.sha3-scroll{overflow-x:auto}
+.sha3-grid{display:grid;gap:4px;min-width:min-content}
+.sha3-row{display:grid;grid-template-columns:repeat(5,auto);gap:4px}
+.sha3-grid code{font-family:var(--mono);font-size:11.5px;padding:5px 7px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.sha3-grid .rate,.sha3-sw.rate{background:hsl(186 60% 50% / .14)}
+.sha3-grid .cap,.sha3-sw.cap{background:hsl(265 40% 60% / .14)}
+.sha3-grid .chg{outline:2px solid hsl(35 85% 55%);outline-offset:-2px}
+.sha3-aval{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:90px;margin-top:12px}
+.sha3-aval div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;gap:2px}
+.sha3-aval i{display:block;width:100%;background:hsl(0 70% 55% / .7);border-radius:3px 3px 0 0}
+.sha3-aval span{font-size:9.5px;color:var(--muted)}
+.sha3-out{display:flex;flex-direction:column;gap:6px}
+.sha3-out span{font-size:12px;color:var(--muted)}
+.sha3-out code{font-family:var(--mono);font-size:12.5px;word-break:break-all;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
 /* qubits (QubitsSection) */
 .qb-controls{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
 .qb-controls label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
