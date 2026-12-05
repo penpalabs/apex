@@ -15197,4 +15197,18 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .qf-dial line{stroke:hsl(265 60% 60%);stroke-width:2}
 .qf-blochs{display:flex;flex-wrap:wrap;gap:8px}
 .qf-blochs .qb-bloch{width:170px}
+/* shor (ShorSection) */
+.sh-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 12px}
+.sh-controls label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.sh-controls select{font-family:var(--mono);font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--subtle);color:var(--ink)}
+.sh-powers{display:flex;flex-wrap:wrap;gap:5px}
+.sh-powers div{display:flex;flex-direction:column;align-items:center;padding:5px 9px;border:1px solid var(--line);border-radius:7px;font-size:11px;color:var(--muted)}
+.sh-powers b{font-family:var(--mono);font-size:14px;color:var(--ink)}
+.sh-powers .one{border-color:hsl(35 85% 55%);background:hsl(35 85% 55% / .15)}
+.sh-hist{width:100%;height:140px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.sh-hist rect{fill:hsl(265 50% 60% / .8)}
+.sh-runs{display:flex;flex-direction:column;gap:6px;padding:0;margin:0;list-style:none}
+.sh-runs li{font-size:12.5px;line-height:1.5;padding:8px 11px;border-radius:8px;border:1px solid var(--line)}
+.sh-runs li.ok{border-color:hsl(145 50% 45% / .6);background:hsl(145 50% 45% / .08)}
+.sh-runs li.bad{color:var(--muted)}
 
