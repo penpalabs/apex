@@ -1,7 +1,7 @@
 // Shamir Secret Sharing — split a secret into n shares so that any k of them rebuild
-// it, but k−1 reveal NOTHING. The trick is a polynomial of degree k−1 over a finite
+// it, but k−1 reveal NOTHING. The trick is a polynomial of degree at most k−1 over a finite
 // field whose constant term IS the secret: f(0) = secret, and each share is a point
-// (x, f(x)). k points pin down a degree-(k−1) polynomial exactly (Lagrange), so k
+// (x, f(x)). k points pin down such a polynomial exactly (Lagrange), so k
 // shares recover f(0); with only k−1 points, every secret is still equally possible.
 // Real arithmetic over GF(257) so a secret is one byte. Tested.
 
@@ -24,12 +24,19 @@ export function modinv(a: number): number {
 
 export interface Share { x: number; y: number }
 
-/** k−1 random coefficients for split(), from the platform CSPRNG (crypto.getRandomValues): Shamir's secrecy rests on
- *  them being unpredictable. Each is a random byte + 1, i.e. uniform over 1..256, every nonzero element of GF(257).
- *  Nonzero matters at this field size: a zero leading coefficient (1 in 257) would lower the polynomial's degree and
- *  let k−1 shares recover the secret. */
+/** k−1 random coefficients for split(), each uniform over the whole field GF(257) (0..256), from the platform CSPRNG.
+ *  The whole field, 0 included, is what makes k−1 shares reveal nothing: for a fixed secret the coefficients map
+ *  one-to-one onto any k−1 share values, so every secret fits the shares equally well. Leaving 0 out breaks that (one
+ *  share of a k = 2 split would rule out one secret). Drawn by rejection: 9 random bits give 0..511 and values ≥ 257
+ *  are redrawn, so every field element is equally likely (no modulo bias). */
 export function randomCoefficients(count: number): number[] {
-  return Array.from(crypto.getRandomValues(new Uint8Array(count)), (b) => b + 1);
+  const out: number[] = [];
+  const buf = new Uint16Array(1);
+  while (out.length < count) {
+    const v = crypto.getRandomValues(buf)[0] & 0x1ff;
+    if (v < P) out.push(v);
+  }
+  return out;
 }
 
 /** f(x) = secret + c1·x + … + c_{k-1}·x^{k-1} (mod P); shares are (x, f(x)) for x=1..n. */
