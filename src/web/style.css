@@ -15070,4 +15070,27 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .sha3-out{display:flex;flex-direction:column;gap:6px}
 .sha3-out span{font-size:12px;color:var(--muted)}
 .sha3-out code{font-family:var(--mono);font-size:12.5px;word-break:break-all;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--subtle)}
+/* mlkem (MlKemSection) */
+.mk-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:6px 0 12px}
+.mk-sizes{border-collapse:collapse;font-size:12.5px;margin:4px 0 10px}
+.mk-sizes th,.mk-sizes td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:left}
+.mk-sizes td:not(:first-child),.mk-sizes th:not(:first-child){font-family:var(--mono)}
+.mk-row{display:flex;gap:10px;align-items:baseline;margin:6px 0;min-width:0}
+.mk-row span{font-size:12px;color:var(--muted);flex:none;min-width:120px}
+.mk-row code{font-family:var(--mono);font-size:12px;word-break:break-all;min-width:0}
+.mk-hists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.mk-hist{border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.mk-hist-t{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.mk-bars{display:flex;gap:4px;align-items:flex-end;height:70px}
+.mk-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
+.mk-bars i{display:block;width:100%;background:hsl(265 50% 60% / .7);border-radius:3px 3px 0 0}
+.mk-bars span{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.mk-tamper{display:flex;gap:8px;align-items:center;font-size:12.5px;margin-top:8px}
+.mk-w{width:100%;height:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.mk-w .b0,.mk-sw.b0{fill:hsl(186 60% 50% / .12);background:hsl(186 60% 50% / .2)}
+.mk-w .b1,.mk-sw.b1{fill:hsl(35 85% 55% / .12);background:hsl(35 85% 55% / .25)}
+.mk-w circle{fill:var(--ink)}
+.mk-w text{font-size:9px;fill:var(--muted)}
+.mk-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px}
+@media(max-width:620px){.mk-hists{grid-template-columns:1fr}.mk-row{flex-direction:column;gap:2px}}
 
