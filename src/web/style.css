@@ -15121,4 +15121,17 @@ i.hpot-dot{display:inline-block;vertical-align:middle;margin-right:4px}
 .sh-runs li{font-size:12.5px;line-height:1.5;padding:8px 11px;border-radius:8px;border:1px solid var(--line)}
 .sh-runs li.ok{border-color:hsl(145 50% 45% / .6);background:hsl(145 50% 45% / .08)}
 .sh-runs li.bad{color:var(--muted)}
+/* entanglement (EntangleSection) */
+.en-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 12px}
+.en-controls label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.en-controls b{font-family:var(--mono);color:var(--ink);min-width:3ch}
+.en-controls .rs-note{font-size:12.5px}
+.en-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center}
+.en-steps .qb-bloch svg{max-width:170px}
+.en-mid{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted);text-align:center}
+.en-mid b{font-family:var(--mono);color:var(--ink)}
+.en-table{border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
+.en-table th,.en-table td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:left}
+.en-table td:last-child{font-family:var(--mono)}
+@media(max-width:760px){.en-steps{grid-template-columns:1fr 1fr}}
 
